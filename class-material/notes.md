@@ -1,13 +1,17 @@
-## Etape 1 - Installer l'env et découvrez le projet.
+# Projet 3
 
-### Grandes fonctionnalités et interactions avec Mokoon :
+## Exercice 1 - Prenez en main le projet et définissez l'interface front-back avec une API
+
+### Etape 1 - Installer l'env et découvrez le projet.
+
+#### Grandes fonctionnalités et interactions avec Mokoon :
 - On peut afficher toutes les locations, son compte, la page d'erreur et la page de login.
 - On peut modifier les locations sur mokoon et voir ls changements sur le site.
 - Il existe des routes sur mokoon sans l'endpoint sur l'appli.
 
-## Étape 2 - Analysez lʼAPI existante dans l'environnement Mockoon
+### Étape 2 - Analysez lʼAPI existante dans l'environnement Mockoon
 
-### Endpoints à implémenter :
+#### Endpoints à implémenter :
    | URL | méthode | description | param(path/query) | BODY | status | exemple de réponse |
    |----|----|----|----|----|----|----|
    | /api/rentals/:id | GET | Récupérer le détail d'une location | Path : `id` | — | 200, 401 | `{"id":1,"name":"dream house","surface":24,"price":30,"picture":["https://…"],"description":"…","owner_id":1,"created_at":"2012/12/02","updated_at":"2014/12/02"}` |
@@ -24,12 +28,12 @@
 > - `GET "/rentals/:id"` --> "picture" attend un tableau alors que dans `rental.interface.ts`, "picture" attend un `string`.
 
 
-### Entités métiers à manipuler :
+#### Entités métiers à manipuler :
 - User
 - Rental
 - Message
 
-### Dépendances SpringBoot dont j'aurais besoin :
+#### Dépendances SpringBoot dont j'aurais besoin :
 - Spring Security - protéger les routes et leur accès.
 - Spring Data JPA - gérer les entités et la persistance.
 - MySQL Driver - connecter l'appli à la BDD.
@@ -37,7 +41,7 @@
 - Spring Web - Créer les endpoint REST.
 - Validation - valider les données reçues dans les requêtes.
 
-### Modèle de Base de Donnée :
+#### Modèle de Base de Donnée :
 
 Entité User --> relation one to many : un utilisateur peut posséder plusieurs locations.
 
@@ -51,10 +55,101 @@ Entité Message --> relation many to many entre utilisateur et location :
     Entité Rental — one-to-many avec Message : une location peut recevoir plusieurs messages.
     Entité Message — many-to-one avec Rental : chaque message concerne une seule location.
 
-### Création d'un utilisateur limité :
+#### Création d'un utilisateur limité :
 
 ![user limits in MySQL Shell](./sql-show-user-limits.png)
 
-### Mot de passe hashé en base, aucun mdp en clair dans le code : 
+#### Mot de passe hashé en base, aucun mdp en clair dans le code : 
 
 ![hashed password in database test](hashed-password-test.png)
+
+## Exercice 2 - Prenez en main le projet et définissez l'interface front-back avec une API
+
+### Etape 1 - Implémentez les routes `register` et `login`
+
+#### Les routes “register” et “login” sont fonctionnelles et testées avec Angular.
+
+1. Register (attendu : 200 et un token) </br>
+
+Test : 
+
+```
+curl.exe -i -X POST http://localhost:8080/api/auth/register -H "Content-Type: application/json" -d "{\"email\":\"anna@test.com\",\"name\":\"Anna\",\"password\":\"motdepasse123\"}"
+```
+Résultat : 
+```
+HTTP/1.1 200
+(...)
+{"token":"..."}
+```
+
+2. Register avec un champ manquant (attendu : 400 et {})
+
+Test : 
+
+```
+curl.exe -i -X POST http://localhost:8080/api/auth/register -H "Content-Type: application/json" -d "{\"email\":\"anna2@test.com\"}"
+```
+Résultat : 
+```
+HTTP/1.1 400
+(...)
+{"message":"Invalid request"}
+```
+
+3. Login avec un mauvais mot de passe (attendu : 401 et {"message":"error"})
+
+Test : 
+```
+curl.exe -i -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"anna@test.com\",\"password\":\"faux\"}"
+```
+Résultat : 
+```
+HTTP/1.1 401
+(...)
+{"message":"error"}
+```
+
+4. Login correct (attendu : 200 et un token)
+
+Test : 
+```
+curl.exe -i -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"anna@test.com\",\"name\":\"Anna\",\"password\":\"motdepasse123\"}"
+```
+Résultat : 
+```
+HTTP/1.1 200
+(...)
+{"token":"..."}
+```
+
+#### Les routes renvoient un token JWT opérationnelle : 
+
+Création de la route /me pour tester le token :
+
+Résultat : 
+```
+HTTP/1.1 200
+(...)
+```
+
+
+#### Une configuration de sécurité a été mise en place pour toutes les routes sauf pour :
+- la création de compte (“register”),
+- la connexion (“login”),
+- l’URL Swagger (pour l'étape 3).
+
+```
+    public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService) throws Exception {
+        (...)
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/error").permitAll()
+                .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                .anyRequest().authenticated())
+        (...)
+    }
+```
+
+#### J'ai crypté le mot de passe en bdd :
+
+![password hash in database](image.png)
