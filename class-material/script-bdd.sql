@@ -4,8 +4,8 @@ CREATE DATABASE IF NOT EXISTS `chatop_db`
 
 USE `chatop_db`;
  
-CREATE USER 'monnom'@'localhost' IDENTIFIED BY '*********';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON chatop_db.* TO 'monnom'@'localhost';
+CREATE USER 'chatop_user'@'localhost' IDENTIFIED BY '*********';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON chatop_db.* TO 'chatop_user'@'localhost';
 
 CREATE TABLE `USERS` (
   `id` integer PRIMARY KEY AUTO_INCREMENT,
