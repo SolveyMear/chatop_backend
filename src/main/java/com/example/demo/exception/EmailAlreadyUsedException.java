@@ -2,6 +2,8 @@ package com.example.demo.exception;
 
 public class EmailAlreadyUsedException extends RuntimeException {
     public EmailAlreadyUsedException() {
-        super("Email already used");
+        super("email already used");
     }
 }
+
+// TODO: remove custom message later

@@ -3,7 +3,7 @@ package com.example.demo.service;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.rentals.RentalRequest;
-import com.example.demo.dto.rentals.RentalResponse;
+// import com.example.demo.dto.rentals.RentalResponse;
 import com.example.demo.entity.Rental;
 import com.example.demo.entity.User;
 import com.example.demo.exception.InvalidCredentialsException;
@@ -21,7 +21,7 @@ public class RentalService {
         this.userRepository = userRepository;
     }
 
-    public RentalResponse createRental(RentalRequest request, String ownerEmail) {
+    public void createRental(RentalRequest request, String ownerEmail) {
 
         User owner = userRepository.findByEmail(ownerEmail).orElseThrow(InvalidCredentialsException::new);
 
@@ -34,21 +34,26 @@ public class RentalService {
         rental.setDescription(request.description());
         rental.setOwner(owner);
 
-        Rental savedRental = rentalRepository.save(rental);
-        return toResponse(savedRental);
+        rentalRepository.save(rental);
+
 }
 
-    private RentalResponse toResponse(Rental savedRental) {
-        return new RentalResponse(
-            savedRental.getId(),
-            savedRental.getName(),
-            savedRental.getSurface(),
-            savedRental.getPrice(),
-            savedRental.getPicture(),
-            savedRental.getDescription(),
-            savedRental.getOwner().getId(),
-            savedRental.getCreatedAt(),
-            savedRental.getUpdatedAt()
-        );
+    public void updateRental(Integer rentalId, RentalRequest request, String rentalOwnerEmail) {
+        
+        throw new UnsupportedOperationException("Unimplemented method 'updateRental'");
     }
+
+    // private RentalResponse toResponse(Rental savedRental) {
+    //     return new RentalResponse(
+    //         savedRental.getId(),
+    //         savedRental.getName(),
+    //         savedRental.getSurface(),
+    //         savedRental.getPrice(),
+    //         savedRental.getPicture(),
+    //         savedRental.getDescription(),
+    //         savedRental.getOwner().getId(),
+    //         savedRental.getCreatedAt(),
+    //         savedRental.getUpdatedAt()
+    //     );
+    // }
 }
