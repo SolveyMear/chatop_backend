@@ -1,7 +1,9 @@
 package com.example.demo.controller;
 
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,8 +26,8 @@ public class RentalController {
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PostMapping
-    public ResponseEntity<SuccessResponse> createRental(@RequestBody RentalRequest request, Authentication authentication) {
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<SuccessResponse> createRental(@ModelAttribute RentalRequest request, Authentication authentication) {
 
         rentalService.createRental(request, authentication.getName());
         return ResponseEntity.ok(new SuccessResponse("Rental created !"));

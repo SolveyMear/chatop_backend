@@ -40,3 +40,7 @@ out/
 .env
 .env.local
 .env.*.local
+
+# Pictures
+uploads/
+todo.md

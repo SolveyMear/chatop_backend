@@ -15,22 +15,25 @@ public class RentalService {
     
     private final RentalRepository rentalRepository;
     private final UserRepository userRepository;
+    private final RentalPictureStorageService pictureStorageService;
 
-    public RentalService(RentalRepository rentalRepository, UserRepository userRepository) {
+    public RentalService(RentalRepository rentalRepository, UserRepository userRepository, RentalPictureStorageService pictureStorageService) {
         this.rentalRepository = rentalRepository;
         this.userRepository = userRepository;
+        this.pictureStorageService = pictureStorageService;
     }
 
     public void createRental(RentalRequest request, String ownerEmail) {
 
+        // Récupérer l'utilisateur propriétaire du bien à partir de son email
         User owner = userRepository.findByEmail(ownerEmail).orElseThrow(InvalidCredentialsException::new);
 
-        // Transformer RentalRequest en Rental
+        // Transformer RentalRequest en entité Rental pour l'enregistrer en base
         Rental rental = new Rental();
         rental.setName(request.name());
         rental.setSurface(request.surface());
         rental.setPrice(request.price());
-        rental.setPicture(request.picture());
+        rental.setPicture(pictureStorageService.store(request.picture()));  // appelle service et retourne l'URL de l'image stockée pour l'enregistrer en base
         rental.setDescription(request.description());
         rental.setOwner(owner);
 
