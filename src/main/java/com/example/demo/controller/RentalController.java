@@ -121,7 +121,10 @@ public class RentalController {
         content = @Content(schema = @Schema(implementation = ErrorResponse.class))
     )
     @ApiResponse(responseCode = "500", description = "Erreur interne du serveur")
-    @PutMapping("/{id}")
+    @PutMapping(
+        path = "/{id}",
+        consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
     public ResponseEntity<SuccessResponse> updateRental(
             @Parameter(description = "Identifiant de la location") @PathVariable Integer id,
             @ModelAttribute RentalRequest request,
