@@ -33,6 +33,12 @@ public class AuthController {
         this.authService = authService;
     }
     
+    /**
+     * Crée un compte utilisateur et renvoie un JWT.
+     * 
+     * @param request les info d'inscription à valider
+     * @return la réponse contenant le JWT
+     */
     @Operation(summary = "Créer un compte",
                description = "Crée un utilisateur et renvoie un token JWT.")
     @ApiResponse(responseCode = "200", description = "Compte créé, token renvoyé")
@@ -44,6 +50,13 @@ public class AuthController {
         return authService.register(request);
     }
 
+
+    /**
+     * Vérifife les identifiants et renvoie un JWT en cas de succès.
+     * 
+     * @param request l'email et le mdp
+     * @return la réponse contenant le JWT
+    */
     @Operation(summary = "Se connecter",
                description = "Vérifie l'email et le mot de passe, renvoie un token JWT.")
     @ApiResponse(responseCode = "200", description = "Connexion réussie, token renvoyé")
@@ -55,6 +68,13 @@ public class AuthController {
         return authService.login(request);
     }
 
+
+    /**
+     * Renvoie les informations du compte correspondant à l'utilisateur connecté.
+     * 
+     * @param authentication l'identité de l'utilisateur établie par Spring Security
+     * @return les informations publiques de l'utilisateur connecté
+     */
     @Operation(summary = "Utilisateur connecté", security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponse(responseCode = "200", description = "Informations de l'utilisateur")
     @ApiResponse(responseCode = "401", description = "Token absent ou invalide", content = @Content)

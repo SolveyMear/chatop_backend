@@ -25,7 +25,6 @@ public class UploadedPicturesConfig implements WebMvcConfigurer{
             this.uploadUrlPrefix = uploadUrlPrefix;
     }
 
-
     //Cette méthode déclare des correspondances entre des emplacements physiques et les URL
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
